@@ -1,0 +1,339 @@
+﻿
+ 
+@* <div class="card p-3 shadow">
+    <h4>Applicant Summary</h4>
+
+    <p><strong>Total Applicants:</strong> @ViewBag.Count</p> 
+    <div class="col-lg-3 col-md-6 col-6 p-2">
+        <div class="dynamic-box bg-primary text-white p-3 rounded shadow-sm w-100 text-center">
+            <p><strong>Total Applicants:</strong> @ViewBag.Count</p>
+            <h2 class="counter" data-count="@Model.Count">0</h2>
+            <small>Total Applicants</small> 
+        </div>
+    </div>
+    <p><strong>Average Age:</strong> @ViewBag.AverageAge</p>
+    <p><strong>Minimum Age:</strong> @ViewBag.MinAge</p>
+    <p><strong>Maximum Age:</strong> @ViewBag.MaxAge</p>
+    <p><strong>Total Experience (Sum):</strong> @ViewBag.TotalExperience</p>
+
+    <h5>Applicants by Qualification</h5>
+    <ul>
+        @foreach (var item in ViewBag.GroupedByQualification)
+        {
+            <li>@item.Qualification : @item.Count</li>
+        }
+    </ul>
+</div> *@
+
+
+
+
+
+
+
+
+ @* @model MasterDetailsEFCoreIdentity.Models.ViewModels.ApplicantStatsViewModel *@
+
+
+
+@* <div class="card shadow p-4 w-100">
+    <h4 class="mb-3 text-primary">
+        <i class="fas fa-chart-pie"></i> Applicant Statistics
+    </h4>
+
+    <!-- Summary Statistics -->
+    <div class="row">
+        <div class="col-lg-3 col-md-6 col-6 p-2">
+            <div class="dynamic-box bg-primary text-white p-3 rounded shadow-sm w-100 text-center">
+                <h2 class="counter" data-count="@Model.Count">0</h2>
+                <small>Total Applicants</small>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6 p-2">
+            <div class="dynamic-box bg-success text-white p-3 rounded shadow-sm w-100 text-center">
+                <h2 class="counter" data-count="@Model.AverageAge">0</h2>
+                <small>Average Age</small>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6 p-2">
+            <div class="dynamic-box bg-warning text-dark p-3 rounded shadow-sm w-100 text-center">
+                <h2 class="counter" data-count="@Model.MinAge">0</h2>
+                <small>Minimum Age</small>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6 p-2">
+            <div class="dynamic-box bg-danger text-white p-3 rounded shadow-sm w-100 text-center">
+                <h2 class="counter" data-count="@Model.MaxAge">0</h2>
+                <small>Maximum Age</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Experience Box -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="bg-info text-white p-3 rounded shadow-sm text-center w-100">
+                <h3 class="counter" data-count="@Model.TotalExperience">0</h3>
+                <small>Total Work Experience (Years)</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Qualification Chart -->
+    <div class="mt-4">
+        <h5 class="bg-warning text-white p-3 rounded shadow-sm text-center w-100">
+            <i class="fas fa-graduation-cap"></i> Applicants by Qualification
+        </h5>
+
+        <canvas id="qualificationChart" height="150"></canvas>
+
+        <ul class="list-group mt-3">
+            @foreach (var item in Model.GroupedByQualification)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    @item.Qualification
+                    <span class="badge bg-primary rounded-pill">@item.Count</span>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
+
+
+
+<!-- Animation + Chart Scripts -->
+@section Scripts {
+
+    <!-- Counter Animation -->
+    <script>
+        document.querySelectorAll(".counter").forEach(counter => {
+            const updateCounter = () => {
+                const target = +counter.getAttribute("data-count");
+                const count = +counter.innerText;
+                const speed = 20;
+
+                const increment = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(updateCounter, 40);
+                } else {
+                    counter.innerText = target;
+                }
+            }
+
+            updateCounter();
+        });
+    </script>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Dynamic Qualification Bar Chart -->
+    <script>
+        var ctx = document.getElementById('qualificationChart').getContext('2d');
+        var qualificationChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    @foreach (var q in Model.GroupedByQualification)
+                    {
+                            @q.Qualification
+                     }
+                ],
+                datasets: [{
+                    label: 'Applicants',
+                    backgroundColor: '#007bff',
+                    borderColor: '#0056b3',
+                    data: [
+                        @foreach (var q in Model.GroupedByQualification)
+                        {
+                        @q.Count
+                                        
+                        }
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+
+    <style>
+        .dynamic-box {
+            transition: transform .2s ease-in-out;
+        }
+
+            .dynamic-box:hover {
+                transform: scale(1.05);
+            }
+    </style>
+}  *@
+
+
+@* @model MasterDetailsEFCoreIdentity.Models.ViewModels.ApplicantStatsViewModel  *@
+
+<div class="card shadow p-4 w-100">
+    <h4 class="mb-3 text-primary">
+        <i class="fas fa-chart-pie"></i> Applicant Statistics
+    </h4>
+
+    <!-- Summary Statistics -->
+    <div class="row">
+        <div class="col-lg-3 col-md-6 col-6 p-2">
+            <div class="dynamic-box bg-primary text-white p-3 rounded shadow-sm w-100 text-center">
+                @* <h2 class="counter" data-count="@Model.Count">0</h2> *@
+                <p><strong>Total Applicants:</strong> @ViewBag.Count</p>
+                <small>Total Applicants</small>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6 p-2">
+            <div class="dynamic-box bg-success text-white p-3 rounded shadow-sm w-100 text-center">
+                @* <h2 class="counter" data-count="@Model.AverageAge">0</h2> *@
+                <p><strong>Average Age:</strong> @ViewBag.AverageAge</p>
+                <small>Average Age</small>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6 p-2">
+            <div class="dynamic-box bg-warning text-dark p-3 rounded shadow-sm w-100 text-center">
+                @* <h2 class="counter" data-count="@Model.MinAge">0</h2> *@
+                <p><strong>Minimum Age:</strong> @ViewBag.MinAge</p>
+                <small>Minimum Age</small>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6 p-2">
+            <div class="dynamic-box bg-danger text-white p-3 rounded shadow-sm w-100 text-center">
+                @* <h2 class="counter" data-count="@Model.MaxAge">0</h2> *@
+                <p><strong>Maximum Age:</strong> @ViewBag.MaxAge</p>
+                <small>Maximum Age</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Experience Box -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="bg-info text-white p-3 rounded shadow-sm text-center w-100">
+                @* <h3 class="counter" data-count="@Model.TotalExperience">0</h3> *@
+                <p><strong>Total Experience (Sum):</strong> @ViewBag.TotalExperience</p>
+                <small>Total Work Experience (Years)</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Qualification Chart -->
+    <div class="mt-4">
+        <h5 class="bg-warning text-white p-3 rounded shadow-sm text-center w-100">
+            <i class="fas fa-graduation-cap"></i> Applicants by Qualification
+        </h5>
+
+        @* <canvas id="qualificationChart" height="150"></canvas>
+
+        <ul class="list-group mt-3">
+            @foreach (var item in Model.GroupedByQualification)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    @item.Qualification
+                    <span class="badge bg-primary rounded-pill">@item.Count</span>
+                </li>
+            }
+        </ul> *@
+        <h5>Applicants by Qualification</h5>
+        <ul>
+            @foreach (var item in ViewBag.GroupedByQualification)
+            {
+                <li>@item.Qualification : @item.Count</li>
+            }
+        </ul>
+    </div>
+</div>
+
+
+@section Scripts {
+
+    <!-- Counter Animation -->
+    <script>
+        document.querySelectorAll(".counter").forEach(counter => {
+            const updateCounter = () => {
+                const target = +counter.getAttribute("data-count");
+                const count = +counter.innerText;
+                const speed = 20;
+
+                const increment = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(updateCounter, 40);
+                } else {
+                    counter.innerText = target;
+                }
+            }
+
+            updateCounter();
+        });
+    </script>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Dynamic Qualification Bar Chart -->
+    <script>
+        var ctx = document.getElementById('qualificationChart').getContext('2d');
+
+        var qualificationChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    @foreach (var q in Model.GroupedByQualification)
+                    {
+                                @q.Qualification
+                                }
+                ],
+                datasets: [{
+                    label: 'Applicants',
+                    backgroundColor: '#007bff',
+                    borderColor: '#0056b3',
+                    data: [
+                        @foreach (var q in Model.GroupedByQualification)
+                        {
+                            @q.Count
+
+                                        }
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+
+    <style>
+        .dynamic-box {
+            transition: transform .2s ease-in-out;
+        }
+
+            .dynamic-box:hover {
+                transform: scale(1.05);
+            }
+    </style>
+} 
